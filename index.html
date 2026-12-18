@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your COMM 300 Wrapped: Diary of a Baby Theorist</title>
 <meta name="description" content="Diary of a Baby Theorist: an interactive COMM 300 final reflection by Tammy Mathews.">
+<style>
+/* hide the book until every style and script has run, so old cover designs never flash */
+html:not(.ready) .fit,html:not(.ready) .nav,html:not(.ready) .hint{opacity:0}
+.fit,.nav,.hint{transition:opacity .45s ease}
+</style>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1844,6 +1850,12 @@ document.querySelectorAll('.pg [data-game="sort"], .pg [data-game="agenda"]').fo
 <script>
 {const bk=document.querySelector('.cov.bk'); if(bk){const d=document.createElement('div');d.className='bk-thanks';
  d.innerHTML='<div class="t1">Thank you for reading</div><div class="t2">*RAWR*</div>';bk.appendChild(d);}}
+</script>
+
+<script>
+/* reveal once fonts and the final styles are in place */
+(function(){let done=false;const show=()=>{if(done)return;done=true;requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));};
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);setTimeout(show,2500);})();
 </script>
 </body>
 </html>
